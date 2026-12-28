@@ -1,0 +1,30 @@
+
+project:
+  name: Cyberlytics
+  version: "0.1.0"
+  environment: development
+  random_seed: 42
+
+compute:
+  device: cpu
+  threads: 2
+  max_memory_gb: 6
+  batch_size: 10000
+
+storage:
+  provider: google_drive
+  root: /content/drive/MyDrive/Cyberlytics
+  local_root: /content/cyberlytics
+
+training:
+  initial_samples: 50000
+  max_samples: 100000
+  test_size: 0.2
+  validation_size: 0.2
+  neural_batch_size: 128
+  max_epochs: 20
+  early_stopping_patience: 3
+
+logging:
+  level: INFO
+  persist: true

@@ -1,0 +1,57 @@
+
+project:
+  name: Cyberlytics
+  phase: anomaly_detection
+  seed: 42
+
+compute:
+  device: cpu
+  threads: 2
+  max_memory_gb: 6
+
+dataset:
+  dataset_id: unsw_nb15
+  source_path: data/processed/intrusion/unsw_nb15
+  output_path: data/processed/anomaly/unsw_nb15
+  target: label
+  normal_label: 0
+  anomaly_label: 1
+  normal_only_training: true
+  preserve_validation_partition: true
+  preserve_test_partition: true
+
+preprocessing:
+  numerical_imputation: median
+  numerical_scaling: robust
+  categorical_imputation: most_frequent
+  categorical_encoding: one_hot
+  output_dtype: float32
+
+isolation_forest:
+  n_estimators: 150
+  max_samples: 1024
+  contamination: auto
+  max_features: 1.0
+  bootstrap: false
+  n_jobs: 2
+
+autoencoder:
+  hidden_layers: [64, 32, 16, 32, 64]
+  bottleneck_dimension: 16
+  activation: relu
+  learning_rate: 0.001
+  batch_size: 128
+  max_epochs: 30
+  patience: 5
+
+threshold:
+  selection_metric: f1_macro
+  candidate_quantiles: 200
+
+hybrid:
+  isolation_forest_weight: 0.5
+  autoencoder_weight: 0.5
+
+benchmark:
+  repetitions: 20
+  batch_sizes: [1, 32, 128, 512, 1024]

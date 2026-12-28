@@ -1,0 +1,36 @@
+
+project:
+  name: Cyberlytics
+  phase: threat_intelligence
+
+sources:
+  nvd:
+    url: https://services.nvd.nist.gov/rest/json/cves/2.0
+    lookback_days: 30
+    results_per_page: 2000
+    max_pages: 20
+    request_interval_seconds: 6
+  cisa:
+    url: https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json
+  epss:
+    url: https://epss.empiricalsecurity.com/epss_scores-current.csv.gz
+  mitre:
+    url: https://raw.githubusercontent.com/mitre-attack/attack-stix-data/master/enterprise-attack/enterprise-attack.json
+
+network:
+  timeout_seconds: 120
+  retries: 3
+  max_download_mb: 100
+  follow_redirects: false
+
+storage:
+  persistent_snapshots: true
+  checksum_verification: true
+  offline_recovery: true
+
+security:
+  public_metadata_only: true
+  allow_exploitation: false
+  allow_network_scanning: false
+  allow_malware_download: false
+  follow_intelligence_references: false

@@ -1,0 +1,75 @@
+
+project:
+  name: Cyberlytics
+  phase: 3
+  random_seed: 42
+
+compute:
+  device: cpu
+  threads: 2
+  max_memory_gb: 6
+
+intrusion:
+  dataset_id: unsw_nb15
+
+  dataset_path: data/processed/intrusion/unsw_nb15
+
+  binary_target: label
+  multiclass_target: attack_cat
+
+  excluded_features:
+    - id
+    - label
+    - attack_cat
+
+  preprocessing:
+    numerical_imputation: median
+    categorical_imputation: most_frequent
+    numerical_scaling: standard
+    categorical_encoding: one_hot
+
+  models:
+    dummy:
+      strategy: most_frequent
+
+    logistic_regression:
+      max_iter: 1000
+      class_weight: balanced
+
+    decision_tree:
+      max_depth: 15
+      min_samples_leaf: 5
+      class_weight: balanced
+
+    random_forest:
+      n_estimators: 100
+      max_depth: 20
+      min_samples_leaf: 2
+      class_weight: balanced_subsample
+
+    extra_trees:
+      n_estimators: 100
+      max_depth: 20
+      class_weight: balanced
+
+    hist_gradient_boosting:
+      max_iter: 100
+      max_leaf_nodes: 31
+      learning_rate: 0.1
+
+    mlp:
+      hidden_layer_sizes: [64, 32]
+      max_iter: 50
+      early_stopping: true
+      batch_size: 128
+
+  evaluation:
+    selection_metric: f1_macro
+    inference_batch_size: 1024
+    benchmark_repetitions: 5
+
+  artifacts:
+    models: artifacts/models/intrusion
+    preprocessors: artifacts/preprocessors
+    reports: reports/ml/intrusion
+    experiments: experiments/intrusion

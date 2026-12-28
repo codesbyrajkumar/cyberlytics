@@ -1,0 +1,40 @@
+
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cyberlytics"
+version = "0.1.0"
+description = "AI-Powered Cyber Threat Intelligence Platform"
+requires-python = ">=3.11"
+authors = [{name = "Raj Kumar"}]
+
+dependencies = [
+    "numpy",
+    "pandas",
+    "polars",
+    "duckdb",
+    "pyarrow",
+    "scikit-learn",
+    "pydantic>=2",
+    "pydantic-settings",
+    "pyyaml",
+    "httpx",
+    "psutil",
+    "joblib"
+]
+
+[project.optional-dependencies]
+dev = ["pytest", "ruff"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+
+[tool.ruff]
+line-length = 88
+target-version = "py311"

@@ -1,0 +1,39 @@
+services:
+  cyberlytics:
+    build:
+      context: .
+      dockerfile: Dockerfile
+
+    image: cyberlytics:research
+
+    init: true
+
+    environment:
+      CYBERLYTICS_JWT_SECRET: ${CYBERLYTICS_JWT_SECRET:?JWT secret required}
+      CYBERLYTICS_STORAGE_ROOT: /data
+      CYBERLYTICS_RUNTIME_ROOT: /runtime
+      CYBERLYTICS_BIND_HOST: 0.0.0.0
+      CYBERLYTICS_API_URL: http://127.0.0.1:8000
+
+    ports:
+      - "127.0.0.1:8000:8000"
+      - "127.0.0.1:8501:8501"
+
+    volumes:
+      - type: bind
+        source: ${CYBERLYTICS_HOST_STORAGE:?Storage path required}
+        target: /data
+        read_only: true
+
+      - cyberlytics_runtime:/runtime
+
+    security_opt:
+      - no-new-privileges:true
+
+    cap_drop:
+      - ALL
+
+    restart: unless-stopped
+
+volumes:
+  cyberlytics_runtime:
